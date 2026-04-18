@@ -4,13 +4,12 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "cronos")
+@Entity("cronos")
 data class Cronos(
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey(true)
     val id: Long = 0,
-    @ColumnInfo(name = "title")
+    @ColumnInfo("title")
     val title: String,
-    @ColumnInfo(name = "crono")
-    val crono:Long
+    @ColumnInfo("crono")
+    val crono: Long
 )
-

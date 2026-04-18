@@ -16,27 +16,28 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class CronometroViewModel @Inject constructor(
-    private val repository: CronosRepository) :ViewModel()  {
+class CronometroViewModel@Inject constructor(
+    private val repository: CronosRepository
+): ViewModel() {
+    var state by mutableStateOf(CronoState())
+        private set
 
-        var state by mutableStateOf(CronoState())
-            private set
-        var cronoJob by mutableStateOf<Job?>(null)
-            private set
-        var time by mutableStateOf(0L)
-            private set
+    var cronoJob by mutableStateOf<Job?>(null)
+        private set
 
-    fun getCronoById(id:Long){
+    var time by mutableStateOf(0L)
+        private set
+
+    fun getCronoById(id: Long) {
         viewModelScope.launch(Dispatchers.IO) {
-            repository.getCronByID(id).collect{
-             item ->
-                if(item !=  null){
+            repository.getCronById(id).collect {
+                    item ->
+                if(item != null) {
                     time = item.crono
                     state = state.copy(title = item.title)
-                }else{
-                    Log.d("Error","El objeto crono es nulo")
+                } else {
+                    Log.d("Error", "El objeto Crono es Nulo")
                 }
-
             }
         }
     }
@@ -87,6 +88,4 @@ class CronometroViewModel @Inject constructor(
             cronoJob?.cancel()
         }
     }
-
-
 }
